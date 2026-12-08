@@ -2,7 +2,7 @@
 'use strict';
 const VERSION='SK-DB-LAB-R4.0';
 const SCOPE=self.registration.scope;
-const SHELL_REVISION='UI.1';
+const SHELL_REVISION='UI.2';
 const CACHE='sk-ipad-testlabor:'+SCOPE+':'+VERSION+':'+SHELL_REVISION;
 const ASSETS=['./','index.html','style.css','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','boot.js','store-model.js','harness.js','r2_native_harness.js','r3_native_harness.js','lib.js','app.js','sw.js'].map(x=>new URL(x,SCOPE).href);
 const allowed=new Set(ASSETS);
