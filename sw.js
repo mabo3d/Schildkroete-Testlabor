@@ -2,7 +2,8 @@
 'use strict';
 const VERSION='SK-DB-LAB-R4.0';
 const SCOPE=self.registration.scope;
-const CACHE='sk-ipad-testlabor:'+SCOPE+':'+VERSION;
+const SHELL_REVISION='UI.1';
+const CACHE='sk-ipad-testlabor:'+SCOPE+':'+VERSION+':'+SHELL_REVISION;
 const ASSETS=['./','index.html','style.css','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','boot.js','store-model.js','harness.js','r2_native_harness.js','r3_native_harness.js','lib.js','app.js','sw.js'].map(x=>new URL(x,SCOPE).href);
 const allowed=new Set(ASSETS);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -25,7 +26,7 @@ self.addEventListener('fetch',event=>{
 self.addEventListener('message',event=>{
  if(event.data?.type!=='SK_LAB_STATUS'||!event.ports?.[0])return;
  const port=event.ports[0];event.waitUntil((async()=>{
-  try{const c=await caches.open(CACHE),missing=[];for(const url of ASSETS){if(!await c.match(url))missing.push(url.slice(SCOPE.length));}port.postMessage({version:VERSION,complete:missing.length===0,missing,scope:SCOPE,expected:ASSETS.length});}
+  try{const c=await caches.open(CACHE),missing=[];for(const url of ASSETS){if(!await c.match(url))missing.push(url.slice(SCOPE.length));}port.postMessage({version:VERSION,shellRevision:SHELL_REVISION,complete:missing.length===0,missing,scope:SCOPE,expected:ASSETS.length});}
   catch(e){port.postMessage({version:VERSION,complete:false,error:String(e)});}
  })());
 });
