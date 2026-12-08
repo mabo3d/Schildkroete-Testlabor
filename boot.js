@@ -5,7 +5,7 @@
  window.addEventListener('load',function(){setTimeout(function(){if(!window.SKLabBootReady)show('Labor nicht initialisiert; Module oder Browser-APIs fehlen');},2000);});
 })();
 
-/* UI.2: local viewport diagnostics and bounded rotation reconciliation. */
+/* UI.3: local viewport diagnostics and bounded rotation reconciliation. */
 (function(){
  'use strict';
  var root=document.documentElement, timers=[], frame=0, lastWidth=0;
@@ -23,7 +23,7 @@
   if(out){
    var main=document.querySelector('main');
    var box=main?Math.round(main.getBoundingClientRect().width):0;
-   var msg='UI.2 | Fenster '+window.innerWidth+' | Layout '+root.clientWidth+' | Sichtbar '+Math.round(visual||width)+' | Zoom '+scale.toFixed(2)+' | Inhalt '+box+' | Scrollbreite '+root.scrollWidth+' px';
+   var msg='UI.3 | Fenster '+window.innerWidth+' | Layout '+root.clientWidth+' | Sichtbar '+Math.round(visual||width)+' | Zoom '+scale.toFixed(2)+' | Inhalt '+box+' | Scrollbreite '+root.scrollWidth+' px';
    if(out.textContent!==msg)out.textContent=msg;
   }
  }
