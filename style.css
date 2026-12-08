@@ -12,3 +12,8 @@ button{white-space:normal;overflow-wrap:anywhere}
 pre{min-width:0;max-width:100%}
 a{color:var(--accent);overflow-wrap:anywhere}
 @media(max-width:500px){.metrics,.fields,.actions{grid-template-columns:minmax(0,1fr)}}
+
+/* UI.2: constrain content to measured unzoomed visual viewport, not screen size. */
+body{width:var(--lab-viewport-width,100%);max-width:100%;margin-inline:auto}
+header,main,footer{width:100%;max-width:1200px;margin-inline:auto}
+#viewport-diagnostics{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:0 0 12px}
